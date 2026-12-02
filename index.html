@@ -1,318 +1,102 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SANTHOSH R | Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-    body { background: #080b12; color: white; }
-    .glow { text-shadow: 0 0 25px #38bdf8; }
-    .blue { color: #38bdf8; }
-    .glass {
-      background: rgba(255,255,255,.04);
-      border: 1px solid rgba(255,255,255,.09);
-      backdrop-filter: blur(15px);
-    }
-    .card { transition: .3s; }
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: #38bdf8;
-      box-shadow: 0 10px 35px #38bdf822;
-    }
-    .gradient {
-      background: linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-      transition: .7s;
-    }
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SanX — Create. Code. Edit. Innovate.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div><div class="bg-blob b3"></div>
+<canvas id="bgc"></canvas>
+<div id="cur"></div>
 
-<!-- NAVBAR -->
-<nav class="fixed top-0 w-full z-50 glass">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <h1 class="text-xl font-black tracking-wider">
-      SANTHOSH<span class="blue">.</span>
-    </h1>
-    <div class="hidden md:flex gap-8 text-sm text-gray-300">
-      <a href="#home" class="hover:text-sky-400">Home</a>
-      <a href="#about" class="hover:text-sky-400">About</a>
-      <a href="#skills" class="hover:text-sky-400">Skills</a>
-      <a href="#hobbies" class="hover:text-sky-400">Hobbies</a>
-      <a href="#contact" class="hover:text-sky-400">Contact</a>
-    </div>
-    <a href="#contact" class="bg-sky-400 text-black px-4 py-2 rounded-full text-sm font-bold">
-      Let's Talk ↗
-    </a>
-  </div>
+<!-- LOADER -->
+<div id="loader">
+ <div id="ui"><div id="lw">Developer</div><div id="lp">0%</div><div class="bar"><i id="lb"></i></div></div>
+ <div id="intro"><h1>Hey, I’m Santhosh.</h1><h2>Call me <span class="grad">SanX.</span></h2><p>Building Ideas. Creating Experiences. Exploring Technology.</p></div>
+ <button id="skip">Skip ›</button>
+</div>
+
+<div id="site">
+<nav id="nav" class="glass">
+ <a href="#top" class="logo grad">SanX</a>
+ <div id="nl"><a href="#about">About</a><a href="#skills">Skills</a><a href="#learning">Learning</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+ <div class="navr">
+  <button class="ib glass" id="tg" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="ib glass" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
 </nav>
 
 <!-- HERO -->
-<section id="home" class="min-h-screen flex items-center pt-24 px-6">
-  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
-
-    <div class="reveal">
-      <p class="text-sky-400 tracking-[4px] text-sm mb-5">
-        WELCOME TO MY CREATIVE WORLD
-      </p>
-
-      <h1 class="text-5xl md:text-7xl font-black leading-tight">
-        HI, I'M<br>
-        <span class="gradient">SANTHOSH R</span>
-      </h1>
-
-      <h2 class="text-xl md:text-2xl text-gray-300 mt-6">
-        I'm a <span class="blue font-bold" id="typing">Web Developer</span>
-      </h2>
-
-      <p class="text-gray-400 mt-5 leading-7 max-w-lg">
-        A creative mind who loves building websites, editing videos,
-        designing graphics and turning crazy ideas into reality.
-        Always learning. Always creating.
-      </p>
-
-      <div class="flex flex-wrap gap-4 mt-8">
-        <a href="#contact" class="bg-sky-400 text-black px-7 py-3 rounded-full font-bold hover:bg-sky-300">
-          Contact Me ↗
-        </a>
-        <a href="#about" class="border border-gray-600 px-7 py-3 rounded-full hover:border-sky-400">
-          Explore More
-        </a>
-      </div>
-
-      <p class="text-gray-500 mt-10 text-sm">
-        WEB • DESIGN • EDITING • FOOTBALL
-      </p>
-    </div>
-
-    <div class="reveal flex justify-center">
-      <div class="relative w-72 h-80 md:w-96 md:h-[430px]">
-        <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-sky-400 to-purple-600 blur-2xl opacity-20"></div>
-        <div class="relative glass rounded-3xl h-full flex flex-col items-center justify-center border border-sky-400/30">
-          <!-- Add your santhosh.jpg in the same folder -->
-          <img src="santhosh.jpg" alt="Santhosh"
-               class="w-52 h-52 md:w-64 md:h-64 rounded-full object-cover border-4 border-sky-400 shadow-xl">
-          <h2 class="text-2xl font-black mt-6">SANTHOSH R</h2>
-          <p class="text-sky-400 text-sm mt-2">Creative Freelancer</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
+<header class="hero" id="top">
+ <div>
+  <p class="kick rv">CREATE. CODE. EDIT. INNOVATE.</p>
+  <h1 class="grad rv">SANX</h1>
+  <h3 class="rv">Santhosh R</h3>
+  <p class="role rv">Creative Developer | Video Editor | Web Developer</p>
+  <a class="btn pri mag rv" href="#projects">See my work ↓</a>
+ </div>
+ <!-- PHOTO: save your portrait as "santhosh.jpg" in this same folder (or in /public if you use a framework) -->
+ <div class="photo tilt rv"><div class="pi">SX<img src="santhosh.jpg" alt="Portrait of Santhosh R" onerror="this.style.display='none'"></div></div>
+ <div class="scr" aria-hidden="true"></div>
+</header>
 
 <!-- ABOUT -->
-<section id="about" class="py-24 px-6">
-  <div class="max-w-5xl mx-auto reveal">
-    <p class="blue tracking-widest text-sm">01 / ABOUT ME</p>
-    <h2 class="text-4xl font-black mt-4 mb-8">More Than Just <span class="gradient">One Thing.</span></h2>
-
-    <p class="text-gray-400 text-lg leading-8">
-      Hi, I am Santhosh. I'm a Web Developer, Video Editor,
-      Graphic Designer, Content Creator, Footballer and Freelancer.
-      I enjoy exploring technology and creativity together.
-      Whether it's developing a website, editing a video or
-      creating a unique design, I love making things that stand out.
-    </p>
-
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-10">
-      <div class="glass p-5 rounded-xl card">
-        <h3 class="blue font-bold">01</h3>
-        <p class="mt-2 font-semibold">Web Developer</p>
-      </div>
-      <div class="glass p-5 rounded-xl card">
-        <h3 class="blue font-bold">02</h3>
-        <p class="mt-2 font-semibold">Video Editor</p>
-      </div>
-      <div class="glass p-5 rounded-xl card">
-        <h3 class="blue font-bold">03</h3>
-        <p class="mt-2 font-semibold">Graphic Designer</p>
-      </div>
-      <div class="glass p-5 rounded-xl card">
-        <h3 class="blue font-bold">04</h3>
-        <p class="mt-2 font-semibold">Content Creator</p>
-      </div>
-      <div class="glass p-5 rounded-xl card">
-        <h3 class="blue font-bold">05</h3>
-        <p class="mt-2 font-semibold">Footballer</p>
-      </div>
-      <div class="glass p-5 rounded-xl card">
-        <h3 class="blue font-bold">06</h3>
-        <p class="mt-2 font-semibold">Freelancer</p>
-      </div>
-    </div>
+<section id="about">
+ <h2 class="h2 rv">ABOUT <span class="grad">ME</span></h2>
+ <div class="card rv">
+  <h3 class="ct">I’m Santhosh.</h3>
+  <p>I’m a passionate engineering student interested in technology, creative design, web development, and video editing. I enjoy exploring new technologies, building digital experiences, and turning creative ideas into reality.</p>
+  <div class="facts">
+   <div><small>Full name</small>Santhosh R</div><div><small>Education</small>B.E. Computer Science and Engineering</div><div><small>Academic period</small>2025–2029</div><div><small>College</small>Global Institute of Engineering and Technology</div><div><small>University</small>Anna University</div>
   </div>
+ </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="py-24 px-6 bg-white/[0.02]">
-  <div class="max-w-5xl mx-auto">
-    <div class="reveal">
-      <p class="blue tracking-widest text-sm">02 / MY SKILLS</p>
-      <h2 class="text-4xl font-black mt-4 mb-12">
-        Things I <span class="gradient">Work With.</span>
-      </h2>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="glass rounded-2xl p-8 card reveal">
-        <h3 class="text-2xl font-bold mb-6">💻 Programming</h3>
-        <div class="flex flex-wrap gap-3">
-          <span class="skill">C</span>
-          <span class="skill">C++</span>
-          <span class="skill">Java</span>
-          <span class="skill">Python</span>
-          <span class="skill">HTML</span>
-          <span class="skill">CSS</span>
-          <span class="skill">JavaScript</span>
-        </div>
-      </div>
-
-      <div class="glass rounded-2xl p-8 card reveal">
-        <h3 class="text-2xl font-bold mb-6">🎬 Editing & Design</h3>
-        <div class="flex flex-wrap gap-3">
-          <span class="skill">DaVinci Resolve</span>
-          <span class="skill">CapCut</span>
-          <span class="skill">Adobe Lightroom</span>
-          <span class="skill">PicsArt</span>
-          <span class="skill">Canva</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="skills">
+ <h2 class="h2 rv">MY <span class="grad">SKILLS</span></h2>
+ <p class="sub rv">Tools I work with and am learning.</p>
+ <div class="grid" id="sk"></div>
 </section>
 
-<!-- HOBBIES -->
-<section id="hobbies" class="py-24 px-6">
-  <div class="max-w-5xl mx-auto">
-    <div class="reveal">
-      <p class="blue tracking-widest text-sm">03 / BEYOND WORK</p>
-      <h2 class="text-4xl font-black mt-4 mb-12">
-        My <span class="gradient">Hobbies.</span>
-      </h2>
-    </div>
-
-    <div class="grid sm:grid-cols-3 gap-5">
-      <div class="glass rounded-2xl p-8 card reveal">
-        <div class="text-4xl mb-5">🎧</div>
-        <h3 class="font-bold text-xl">Music</h3>
-        <p class="text-gray-400 mt-3 text-sm">Listening to music and enjoying different vibes.</p>
-      </div>
-      <div class="glass rounded-2xl p-8 card reveal">
-        <div class="text-4xl mb-5">🍳</div>
-        <h3 class="font-bold text-xl">Crazy Cooking</h3>
-        <p class="text-gray-400 mt-3 text-sm">Experimenting with food and cooking something crazy.</p>
-      </div>
-      <div class="glass rounded-2xl p-8 card reveal">
-        <div class="text-4xl mb-5">🎨</div>
-        <h3 class="font-bold text-xl">Creative Makeovers</h3>
-        <p class="text-gray-400 mt-3 text-sm">Making art designs and transforming rooms.</p>
-      </div>
-    </div>
-  </div>
+<section id="learning">
+ <h2 class="h2 rv">LEARNING WITH <span class="grad">SANX</span></h2>
+ <p class="sub rv">Always Learning. Always Building.</p>
+ <div class="grid" id="ln"></div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="py-24 px-6 bg-white/[0.02]">
-  <div class="max-w-4xl mx-auto text-center reveal">
-    <p class="blue tracking-widest text-sm">04 / GET IN TOUCH</p>
-    <h2 class="text-4xl md:text-6xl font-black mt-5">
-      LET'S CREATE<br><span class="gradient">SOMETHING GREAT.</span>
-    </h2>
-    <p class="text-gray-400 mt-6">
-      Have a project, collaboration or just want to say hello?
-      My inbox is always open!
-    </p>
-
-    <a href="mailto:sanxjunior777@gmail.com"
-       class="inline-block mt-8 bg-sky-400 text-black px-8 py-4 rounded-full font-bold hover:bg-sky-300">
-      ✉ Mail Me
-    </a>
-
-    <div class="flex flex-wrap justify-center gap-5 mt-12 text-gray-300">
-      <a href="https://www.youtube.com/@thesanthoshuniverse" target="_blank" class="hover:text-sky-400">YouTube ↗</a>
-      <a href="https://www.instagram.com/heyysanx/" target="_blank" class="hover:text-sky-400">Instagram ↗</a>
-      <a href="https://www.instagram.com/sanxjr7/" target="_blank" class="hover:text-sky-400">DM Me ↗</a>
-    </div>
-  </div>
+<section id="projects">
+ <h2 class="h2 rv">FEATURED <span class="grad">PROJECTS</span></h2>
+ <p class="sub rv">More projects can be added from the Admin page in the footer.</p>
+ <div class="grid" id="pg"></div>
 </section>
 
-<footer class="border-t border-white/10 py-7 text-center text-gray-500 text-sm">
-  <p>© 2026 SANTHOSH R. All Rights Reserved.</p>
-  <p class="mt-2">Designed with creativity ✦ Built with passion.</p>
+<section id="contact">
+ <h2 class="h2 rv">LET’S <span class="grad">CONNECT</span></h2>
+ <p class="sub rv">Have an idea? Let’s create something amazing.</p>
+ <div class="grid" id="cg"></div>
+</section>
+
+<footer>
+ <p class="dsp grad ft">Designed &amp; Built by SanX</p>
+ <small>© 2026 Santhosh R. All Rights Reserved.</small>
+ <div class="fl"><a class="btn sm glass" href="#admin">Admin</a><button class="btn sm glass mag" id="up">↑ Back to top</button></div>
 </footer>
+</div>
 
-<style>
-.skill {
-  padding: 10px 18px;
-  background: rgba(56,189,248,.08);
-  color: #7dd3fc;
-  border: 1px solid rgba(56,189,248,.2);
-  border-radius: 30px;
-  font-size: 14px;
-}
-</style>
+<!-- ADMIN PAGE (opens at #admin) -->
+<main id="admin" style="display:none">
+ <a class="btn sm glass" href="#top">← Back to site</a>
+ <h2 class="h2" style="margin-top:28px">Admin <span class="grad">Panel</span></h2>
+ <p class="sub">Edit contact links and projects. Changes are saved in this browser (localStorage). To make them permanent, update the defaults in script.js.</p>
+ <div id="ab"></div>
+</main>
 
-<script>
-// Typing animation
-const words = [
-  "Web Developer",
-  "Video Editor",
-  "Graphic Designer",
-  "Content Creator",
-  "Footballer",
-  "Freelancer"
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-const typing = document.getElementById("typing");
-
-function typeEffect() {
-  const current = words[wordIndex];
-
-  typing.textContent = current.substring(0, charIndex);
-
-  if (!deleting && charIndex < current.length) {
-    charIndex++;
-    setTimeout(typeEffect, 100);
-  } else if (deleting && charIndex > 0) {
-    charIndex--;
-    setTimeout(typeEffect, 50);
-  } else {
-    deleting = !deleting;
-    if (!deleting) wordIndex = (wordIndex + 1) % words.length;
-    setTimeout(typeEffect, 700);
-  }
-}
-typeEffect();
-
-// Scroll reveal animation
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-</script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
